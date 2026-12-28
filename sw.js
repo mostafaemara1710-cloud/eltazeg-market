@@ -1,4 +1,4 @@
-const CACHE_NAME = "eltazeg-market-v1";
+const CACHE_NAME = "eltazeg-market-v2";
 const ASSETS = [
   "./",
   "./index.html",
