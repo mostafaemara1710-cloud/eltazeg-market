@@ -178,6 +178,7 @@
         <article class="product-card" data-id="${p.id}">
           <div class="product-media" style="background: ${p.bg}" data-action="open-modal" data-id="${p.id}">
             ${discount > 0 ? `<span class="discount-badge">خصم ${discount}%</span>` : ""}
+            ${p.status === "محدود" ? `<span class="limited-badge">محدود</span>` : ""}
             ${p.fresh ? `<span class="fresh-badge">طازج</span>` : ""}
             ${getProductSvg(p.art)}
           </div>
@@ -274,6 +275,7 @@
     el.productModalBody.innerHTML = `
       <div class="modal-media" style="background: ${p.bg}">
         ${discount > 0 ? `<span class="discount-badge">خصم ${discount}%</span>` : ""}
+        ${p.status === "محدود" ? `<span class="limited-badge">محدود</span>` : ""}
         ${p.fresh ? `<span class="fresh-badge">طازج يومياً</span>` : ""}
         ${getProductSvg(p.art)}
       </div>
@@ -281,17 +283,18 @@
         <span class="pill-tag">${cat ? cat.label : ""}</span>
         <span class="pill-tag neutral">${p.brand}</span>
         <span class="pill-tag neutral">${p.unit}</span>
+        <span class="pill-tag neutral">${p.id}</span>
       </div>
       <h2 class="modal-title" id="modalTitle">${p.name}</h2>
       <p class="modal-desc">${p.description}</p>
       <div class="modal-info-grid">
         <div class="info-box">
-          <span class="info-box-label">طريقة الحفظ</span>
-          <span class="info-box-value">${p.storage}</span>
+          <span class="info-box-label">حالة التوفر</span>
+          <span class="info-box-value">${p.status || "متوفر"}${typeof p.stock === "number" ? ` (${p.stock})` : ""}</span>
         </div>
         <div class="info-box">
-          <span class="info-box-label">المنشأ</span>
-          <span class="info-box-value">${p.origin}</span>
+          <span class="info-box-label">طريقة الحفظ</span>
+          <span class="info-box-value">${p.storage}</span>
         </div>
       </div>
       <div class="modal-footer">
