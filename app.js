@@ -696,8 +696,29 @@
     });
   }
 
+  // Deep links: ?cat=dairy  |  ?q=رومي  |  ?p=DR-001
+  function applyDeepLink() {
+    const params = new URLSearchParams(window.location.search);
+    const linked = products.find((item) => item.id === params.get("p"));
+    const cat = linked ? linked.category : params.get("cat");
+    const query = (params.get("q") || "").trim();
+    const validCat = categories.some((c) => c.id === cat);
+
+    if (validCat) state.category = cat;
+    if (query) {
+      state.search = query;
+      el.searchInput.value = query;
+      el.clearSearchBtn.hidden = false;
+    }
+
+    return { linked, scroll: Boolean(validCat || query) };
+  }
+
   // Initial render
+  const deepLink = applyDeepLink();
   renderCategories();
   renderProducts();
   updateCartBadges();
+  if (deepLink.scroll) el.productsSection.scrollIntoView({ block: "start" });
+  if (deepLink.linked) openProductModal(deepLink.linked.id);
 })();
