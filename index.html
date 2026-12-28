@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d7a4a" />
+  <meta name="description" content="سوبر ماركت الطازج — تسوق أونلاين للأجبان الطازجة، الألبان، البيض، المخبوزات، ومقاضي البيت بأسعار يومية ممتازة وتوصيل سريع." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="الطازج" />
+  <title>سوبر ماركت الطازج | أجبان وألبان ومقاضي البيت</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" id="brandHome" aria-label="سوبر ماركت الطازج - الرئيسية">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M8 14h24l-2.4 16.5A4 4 0 0 1 25.64 34H14.36a4 4 0 0 1-3.96-3.5L8 14Z" fill="#ffffff"/>
+            <path d="M14 14v-2a6 6 0 0 1 12 0v2" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M20 20c2.8 0 5 1.8 5 4.2 0 2.6-2.4 4.8-5 4.8s-5-2.2-5-4.8c0-2.4 2.2-4.2 5-4.2Z" fill="#0d7a4a"/>
+            <path d="M20 20c0-2.2 1.6-3.5 3.6-3.5" stroke="#0d7a4a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ماركت الطازج</span>
+          <span class="brand-sub">أجبان • ألبان • بقالة</span>
+        </span>
+      </a>
+
+      <div class="search-wrap header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="ابحث عن جبنة رومي، لبن، بيض، زبادي..."
+          autocomplete="off"
+          aria-label="ابحث عن المنتجات"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="مسح البحث" hidden>×</button>
+      </div>
+
+      <button type="button" class="cart-btn" id="openCartBtn" aria-label="فتح سلة التسوق">
+        <span class="cart-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h15l-1.5 9h-12L6 7Z"></path>
+            <path d="M6 7 5 3H2"></path>
+            <circle cx="9.5" cy="20" r="1.5"></circle>
+            <circle cx="17.5" cy="20" r="1.5"></circle>
+          </svg>
+          <span class="cart-badge" id="headerCartBadge" hidden>0</span>
+        </span>
+        <span class="cart-btn-info">
+          <span class="cart-btn-label">السلة</span>
+          <span class="cart-btn-total" id="headerCartTotal">0 ج.م</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Banner -->
+    <section class="hero" aria-label="عروض سوبر ماركت الطازج">
+      <div class="hero-content">
+        <span class="hero-pill">توصيل سريع خلال 45 دقيقة</span>
+        <h1 class="hero-title">طازة من المزرعة لباب بيتك كل يوم</h1>
+        <p class="hero-desc">تشكيلة مختارة من أجود الأجبان الطبيعية، الألبان الطازجة، البيض، المخبوزات، ومقاضي السوبر ماركت بأفضل الأسعار.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-white" id="heroShopBtn">تصفح المنتجات</button>
+          <button type="button" class="btn btn-hero-outline" id="heroOffersBtn">عروض اليوم</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-hidden="true">
+        <div class="hero-stat-card">
+          <span class="stat-num">+35</span>
+          <span class="stat-label">منتج يومي طازج</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="stat-num">300 ج.م</span>
+          <span class="stat-label">توصيل مجاني فوق</span>
+        </div>
+        <div class="hero-stat-card">
+          <span class="stat-num">خصم 20%</span>
+          <span class="stat-label">على قسم الأجبان</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section" aria-label="أقسام السوبر ماركت">
+      <div class="section-head">
+        <h2 class="section-title">تصفح حسب القسم</h2>
+      </div>
+      <div class="category-chips" id="categoryChips" role="tablist" aria-label="تصنيفات المنتجات">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar" aria-label="خيارات العرض والترتيب">
+      <div class="results-info">
+        <h2 class="results-title" id="resultsTitle">جميع المنتجات</h2>
+        <span class="results-count" id="resultsCount">0 منتج</span>
+      </div>
+      <div class="toolbar-controls">
+        <label class="offers-toggle">
+          <input type="checkbox" id="offersOnlyToggle" />
+          <span>العروض فقط</span>
+        </label>
+        <select id="sortSelect" class="sort-select" aria-label="ترتيب المنتجات">
+          <option value="featured">الأكثر طلباً</option>
+          <option value="price-asc">الأقل سعراً</option>
+          <option value="price-desc">الأعلى سعراً</option>
+          <option value="discount">أعلى خصم</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section" id="productsSection" aria-live="polite">
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered by app.js -->
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+            <circle cx="32" cy="32" r="28" fill="#e8f5ee"/>
+            <path d="M22 25h20l-1.8 14.5A3 3 0 0 1 37.22 42H26.78a3 3 0 0 1-2.98-2.5L22 25Z" stroke="#0d7a4a" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M27 25v-2.5a5 5 0 0 1 10 0V25" stroke="#0d7a4a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="29" cy="32" r="1.5" fill="#0d7a4a"/>
+            <circle cx="35" cy="32" r="1.5" fill="#0d7a4a"/>
+          </svg>
+        </div>
+        <h3>لا توجد منتجات مطابقة</h3>
+        <p>جرب البحث بكلمة أخرى أو اختر قسماً مختلفاً لعرض جميع المنتجات المتاحة.</p>
+        <button type="button" class="btn btn-primary" id="resetFiltersBtn">عرض كل المنتجات</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>سوبر ماركت الطازج</strong>
+        <p>كل احتياجات بيتك من الأجبان والألبان والمخبوزات والبقالة في مكان واحد.</p>
+      </div>
+      <div class="footer-info">
+        <span>مواعيد العمل: يومياً من 8 ص حتى 12 م</span>
+        <span>الدفع عند الاستلام أو بالبطاقة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="التنقل السريع">
+    <button type="button" class="mobile-nav-btn active" id="navHomeBtn">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"></path>
+        <path d="M9 22V12h6v10"></path>
+      </svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="navOffersBtn">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"></path>
+        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </svg>
+      <span>العروض</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" id="navCartBtn">
+      <span class="nav-cart-icon">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h15l-1.5 9h-12L6 7Z"></path>
+          <path d="M6 7 5 3H2"></path>
+          <circle cx="9.5" cy="20" r="1.5"></circle>
+          <circle cx="17.5" cy="20" r="1.5"></circle>
+        </svg>
+        <span class="mobile-badge" id="mobileCartBadge" hidden>0</span>
+      </span>
+      <span>السلة</span>
+    </button>
+  </nav>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay" id="productOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="icon-close modal-close" id="closeProductModal" aria-label="إغلاق">×</button>
+      <div class="modal-body" id="productModalBody">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay drawer-overlay" id="cartOverlay" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cartDrawerTitle">سلة التسوق</h2>
+          <span class="drawer-subtitle" id="drawerItemCount">0 منتجات</span>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" class="text-btn danger" id="clearCartBtn" hidden>تفريغ السلة</button>
+          <button type="button" class="icon-close" id="closeCartBtn" aria-label="إغلاق السلة">×</button>
+        </div>
+      </div>
+
+      <div class="delivery-banner" id="deliveryBanner">
+        <p id="deliveryBannerText">أضف منتجات بقيمة 300 ج.م للحصول على توصيل مجاني</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="deliveryProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="drawer-content" id="cartItemsContainer">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="drawer-footer" id="cartFooter" hidden>
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>المجموع الفرعي</span>
+            <strong id="cartSubtotal">0 ج.م</strong>
+          </div>
+          <div class="summary-row">
+            <span>التوصيل</span>
+            <strong id="cartDeliveryFee">20 ج.م</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>الإجمالي</span>
+            <strong id="cartGrandTotal">0 ج.م</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">إتمام الطلب</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
